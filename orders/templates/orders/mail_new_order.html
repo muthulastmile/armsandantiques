@@ -1,0 +1,26 @@
+Hello, {{ order.first_name }}<br><br>
+
+Thank you for your purchase. We will be in touch with you within
+  12 hours to discuss further details.<br><br>
+
+Kind Regards,<br>
+Arms And Antiques<br><br>
+
+<b>Purchase Information</b>:<br>
+ID: {{ order.product.uid }}<br>
+Item: {{ order.product.name }}<br>
+Price: ${{ order.amount }}.00<br>
+First name: {{ order.first_name }}<br>
+Last name: {{ order.last_name }}<br>
+E-mail: {{ order.email }}<br>
+Phone: {{ order.phone }}<br>
+Country: {{ order.country.name }} ({{ order.country.code }})<br>
+Region/State: {{ order.state.name }} ({{ order.state.code }})<br>
+City: {{ order.city }}<br>
+Address: {{ order.address }}<br>
+Postal Code: {{ order.postal_code }}<br><br>
+
+{% if order.shipping_instructions %}
+<b>Comment:</b><br>
+{{ order.shipping_instructions|linebreaksbr }}
+{% endif %}

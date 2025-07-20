@@ -1,0 +1,13 @@
+{% if message.product %}
+<b>Item:</b> {{ message.product.name }}<br>
+<b>Item status:</b> {{ message.product.get_status_display }}<br>
+{% endif %}
+
+<b>E-mail:</b> {{ message.email }}<br>
+<b>Name:</b> {{ message.name }}
+
+{% if message.message %}
+<br><br>
+<b>Question:</b><br>
+{{ message.message|linebreaksbr }}
+{% endif %}

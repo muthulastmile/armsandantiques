@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>PayPal Test</title>
+</head>
+<body>
+
+  <script src="https://www.paypalobjects.com/api/checkout.js"></script>
+  <div>
+    <div style="margin-bottom: 10px;">
+      <input type="text" id="order-id" placeholder="Put your Order SID here">
+    </div>
+    <div style="margin-bottom: 10px">
+      <input type="text" id="error-code" placeholder="Put PayPal error code here to simulate error">
+    </div>
+    <div id="paypal-button"></div>
+  </div>
+
+  <script>
+    paypal.Button.render({
+      env: 'sandbox',
+      payment: function(data, actions) {
+        var orderId = document.getElementById('order-id').value;
+        var createPaymentURL = '/paypal/create-payment/';
+        return actions.request.post(createPaymentURL, {
+          order_sid: orderId,
+          return_url: location.href + '?result=success',
+          cancel_url: location.href + '?result=cancel'
+        })
+          .then(function(res) {
+            return res.id;
+          });
+      },
+      onAuthorize: function(data, actions) {
+        var executePaymentURL = '/paypal/execute-payment/';
+        var errorCode = document.getElementById('error-code').value;
+        if (errorCode) {
+          executePaymentURL += '?_error_code=' + errorCode;
+        }
+        return actions.request.post(executePaymentURL, {
+          payment_id: data.paymentID,
+          payer_id:   data.payerID,
+
+        }).then(function(res) {
+          console.log(res);
+          alert('Success!');
+        });
+      }
+    }, '#paypal-button');
+  </script>
+
+</body>
+</html>

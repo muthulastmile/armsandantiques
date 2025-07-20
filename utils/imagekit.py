@@ -1,0 +1,2 @@
+class NoopStrategy:
+    pass

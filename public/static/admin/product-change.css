@@ -1,0 +1,13 @@
+/* Hide edit buttons next to product-type select */
+#add_id_product_type,
+#change_id_product_type,
+#delete_id_product_type {
+  display: none;
+}
+
+/* Hide edit buttons next to region select */
+#add_id_region,
+#change_id_region,
+#delete_id_region {
+  display: none;
+}

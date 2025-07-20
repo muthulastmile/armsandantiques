@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Arms &amp; Antiques API</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, max-scale=1.0">
+  <link rel="stylesheet" href="/static/apidocs/markdown.css">
+  <link rel="stylesheet" href="/static/apidocs/highlight.css">
+  <script src="/static/apidocs/highlight.pack.js"></script>
+  <script>hljs.initHighlightingOnLoad();</script>
+
+  <style>
+    .toc-section {
+      position: fixed;
+      font-size: 0.9em;
+      width: 250px;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border-right: 1px solid #DDD;
+      background: #F7F7F7;
+      display: inline-block;
+      line-height: 1.4;
+      overflow-x: hidden;
+      overflow-y: auto;
+      box-shadow: inset -5px 0 10px -10px rgba(0,0,0, 0.4);
+    }
+    .docs-section {
+      margin-left: 250px;
+      padding: 0 50px;
+    }
+
+    .toc ul {
+      margin: 0;
+      padding: 0;
+    }
+    .toc a {
+      color: #333333;
+    }
+    .toc a:hover{
+      text-decoration: none;
+      background-color: rgba(0,0,0, 0.05);
+    }
+    .toc > ul > li > a {
+      font-weight: bold;
+      display: block;
+      padding: 10px;
+      color: #880000;
+    }
+    .toc > ul > li > ul > li > a {
+      font-size: 0.9em;
+      display: block;
+      padding: 8px 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toc > ul > li {
+      border-bottom: 1px solid #DDD;
+    }
+
+    h1 {
+      color: #880000;
+    }
+  </style>
+</head>
+<body class="markdown-body">
+  <div class="toc-section">
+    {{ toc|safe }}
+  </div>
+  <div class="docs-section">
+    {{ html|safe }}
+  </div>
+</body>
+</html>

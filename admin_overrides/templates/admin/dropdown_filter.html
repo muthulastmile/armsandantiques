@@ -1,0 +1,16 @@
+<h3>By {{ title }}</h3>
+{% with title|cut:' ' as select_id %}
+  <ul>
+    <select style="width: 95%;" id="{{ select_id }}">
+        {% for choice in choices %}
+          <option{% if choice.selected %} selected="selected"{% endif %}
+           value="{{ choice.query_string|iriencode }}">{{ choice.display }}</option>
+        {% endfor %}
+    </select>
+  </ul>
+  <script type="application/javascript">
+    document.getElementById('{{ select_id }}').addEventListener('change', function (e) {
+      window.location = window.location.pathname + this.value;
+    });
+  </script>
+{% endwith %}
